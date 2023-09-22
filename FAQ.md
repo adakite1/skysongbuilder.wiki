@@ -41,9 +41,8 @@ The configuration file needs to be named `soundtrack.yml`. Also, make sure you a
 
 You must have less than 16 channels in the MIDI, and only 16 voices can be active at a time!
 
-#### What's a voice?
-
-A single sample playing on the hardware is a voice. If you have 5 samples playing on the hardware at one time, then we say that there are "5 voices active".
+**What's a voice?**
+- A single sample playing on the hardware is a voice. If you have 5 samples playing on the hardware at one time, then we say that there are "5 voices active".
 
 ### So how do I make MIDI files?
 
