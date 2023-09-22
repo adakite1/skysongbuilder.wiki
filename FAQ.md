@@ -48,6 +48,14 @@ You must have less than 16 channels in the MIDI, and only 16 voices can be activ
 
 
 
+### What are MIDI Bank Select/Program Change messages?
+
+Each preset in a soundfont has a bank/program number as an identifier:
+
+<img width="592" alt="Screenshot 2023-09-23 073632" src="https://github.com/adakite1/skysongbuilder/assets/88466388/124b7064-3879-4c2d-a1a0-e84c9e284f66">
+
+MIDI Bank Select/Program Change messages are how MIDI tells the soundfont player which preset each channel should be using. Most DAW's have a functionality for doing this, which you can find information on through a quick search on Google for "midi bank select program change messages [name of music software]"
+
 ### What are MIDI CC's?
 
 You might want to change the volume, the panning, or some other parameters of a song's instruments while the song plays. Maybe you want to do a ping-pong style panning effect? Or you want the flute to slowly get quieter. If you've used a DAW before, you might have used "automation" to do this. MIDI CC's are MIDI's version of that. Most DAW's have a way to edit this, which you can find through a quick search on Google for "add midi cc [name of music software]"
