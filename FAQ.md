@@ -1,0 +1,62 @@
+Welcome to the skysongbuilder wiki!
+
+# FAQ
+
+## Section 1 - The Configuration File
+
+### How do I edit the configuration file?
+For details about what each entry in the configuration file does, take a look at the [example](https://github.com/adakite1/skysongbuilder) here, and specifically at the comments on each line. But in general, here are some absolute requirements:
+1. Extract the `bgm.swd` file from your EoS ROM. Put it somewhere and set `mainbank` to point to it
+2. Add your soundfonts into `soundfonts` like so:
+```yaml
+soundfonts:
+  A name for the soundfont: the/path/to/the/soundfont
+  Multiple soundfonts can be added: the/path/to/the/second/soundfont
+```
+3. Add your songs into `songs` like so:
+```yaml
+songs:
+  A name for the song:
+    i: 1
+    mid: The path to the midi file for the song
+    uses: [A name for the soundfont]
+  A second song:
+    i: 2
+    mid: 2_B_SYS_MENU.mid
+    uses: [A name for the soundfont, Multiple soundfonts can be added]
+```
+Inside `uses`, specify the soundfonts used by that specific song using the soundfont name you set earlier.
+
+### The configuration file was not found
+The configuration file needs to be named `soundtrack.yml`. Also, make sure you are running SkySongBuilder from the same folder as the configuration file!
+
+### A file was not found
+**Here are some things to keep in mind for paths:**<br/>
+- If there's just a filename or if it starts with a `./` (e.g. `bgm.swd` or `./bgm.swd`), it means it's a file in the current folder (the same folder as the config file).<br/>
+- Full path is to a file anywhere, such as `C:/Users/user/Downloads/file.sf2` or `/home/user/file.sf2`
+
+## Section 2 - MIDI
+
+### What are the limits and requirements?
+
+You must have less than 16 channels in the MIDI, and only 16 voices can be active at a time!
+
+#### What's a voice?
+
+A single sample playing on the hardware is a voice. If you have 5 samples playing on the hardware at one time, then we say that there are "5 voices active".
+
+### So how do I make MIDI files?
+
+
+
+### What are MIDI CC's?
+
+You might want to change the volume, the panning, or some other parameters of a song's instruments while the song plays. Maybe you want to do a ping-pong style panning effect? Or you want the flute to slowly get quieter. If you've used a DAW before, you might have used "automation" to do this. MIDI CC's are MIDI's version of that. Most DAW's have a way to edit this, which you can find through a quick search on Google for "add midi cc <name of music software>"
+
+### How do I loop?
+
+Set a MIDI marker with the name "LoopStart" where you want the song to loop back to once it finishes playing.
+
+## Section 3 - Soundfonts
+
+### 
