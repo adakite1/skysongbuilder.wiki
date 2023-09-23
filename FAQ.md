@@ -75,7 +75,9 @@ A more technical explanation is that, in MIDI, there are two standard CC's used 
 
 ### What are MIDI CC's?
 
-You might want to change the volume, the panning, or some other parameters of a song's instruments while the song plays. Maybe you want to do a ping-pong style panning effect? Or you want the flute to slowly get quieter. If you've used a DAW before, you might have used "automation" to do this. MIDI CC's are MIDI's version of that. Most DAW's have a way to edit this, which you can find through a quick search on Google for "add midi cc [name of music software]"
+You might want to change the volume, the panning, or some other parameters of a song's instruments while the song plays. Maybe you want to do a ping-pong style panning effect? Or you want the flute to slowly get quieter. If you've used a DAW before, you might have used "automation" to do this. MIDI CC's are MIDI's version of that. Here's a [list](https://anotherproducer.com/online-tools-for-musicians/midi-cc-list/) of the most common MIDI CC's (Bare in mind that not everything on the list is supported in SkySongBuilder).
+
+Most DAW's have a way to edit this, which you can find through a quick search on Google for "add midi cc [name of music software]"
 
 ### The Volume/Pan/Expression works, but what about Pitch Bend? What about the other CC's?
 
