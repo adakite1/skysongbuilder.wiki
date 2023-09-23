@@ -44,7 +44,7 @@ The configuration file needs to be named `soundtrack.yml`. Also, make sure you a
 ### A file was not found
 **Here are some things to keep in mind for paths:**<br/>
 - If there's just a filename or if it starts with a `./` (e.g. `bgm.swd` or `./bgm.swd`), it means it's a file in the current folder (the same folder as the config file).<br/>
-- Full path is to a file anywhere, such as `C:/Users/user/Downloads/file.sf2` or `/home/user/file.sf2`
+- Full path is to a file anywhere, such as `C:/Users/user/Downloads/file.sf2` or `C:\Users\user\Downloads\file.sf2` or `/home/user/file.sf2`
 
 ## Section 2 - MIDI
 
