@@ -85,7 +85,11 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 
 ### 
 
-## Section 4 - SkyTemple
+## Section 4 - In-game & In SkyTemple
+
+### I've added the music files into my ROM, but it's showing me a black screen!
+
+
 
 ### I've added the music files into my ROM, but `bgm_Play(####);` isn't working for me!
 
