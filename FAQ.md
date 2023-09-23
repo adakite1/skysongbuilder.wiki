@@ -35,7 +35,7 @@ Once you've finished making the configuration file, download the latest release 
 
 They will all be in the folder you specified in `outputdir`, which by default is just a folder named "out" in the same folder as the exe.<br/>
 You should see the following files:
-- `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music is removed! So the entire built-in soundtrack will still play after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
+- `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music are removed! So the entire built-in soundtrack will still play after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
 - `bgm####.swd/bgm####.smd pairs`: These are the files for the individual songs. The `i` you specify for a song in the config will replace the `####` part.
 
 ### The configuration file was not found
