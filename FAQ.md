@@ -6,7 +6,7 @@ Welcome to the skysongbuilder wiki!
 
 ### How do I edit the configuration file?
 For details about what each entry in the configuration file does, take a look at the [example](https://github.com/adakite1/skysongbuilder/blob/master/soundtrack.yml) here, and specifically at the comments on each line. But in general, here's how to get started:
-1. Extract the `bgm.swd` file from your EoS ROM. Put it somewhere and set `mainbank` to point to it. **Importantly, always make a copy of the original clean `bgm.swd` file and set this to point to the copy instead; this is to avoid the build-up of samples.** See [](#) if you're not sure how to do this.
+1. Extract the `bgm.swd` file from your EoS ROM. Put it somewhere and set `mainbank` to point to it. **Importantly, always make a copy of the original clean `bgm.swd` file and set this to point to the copy instead; this is to avoid the build-up of samples.** See [](#how-do-i-extract-the-bgmswd-file) if you're not sure how to do this.
 2. Add your soundfonts into `soundfonts` like so:
 ```yaml
 soundfonts:
