@@ -71,7 +71,10 @@ MIDI Bank Select/Program Change messages are how MIDI tells the soundfont player
 
 **In short, you'll want to change the MSB and leave the LSB as 0.**
 
-A more technical explanation is that, in MIDI, there are two standard CC's used for bank select messages, CC000 and CC032 (
+A more technical explanation is that, in MIDI, there are two standard CC's used for bank select messages, CC0 and CC32.<br/>
+Since CC values are limited in range from 0-127, historically CC0 and CC32 has been combined as `CC0*128+CC32` in order to extend the number of presets a song could use to 0-16383. This calculation is also where the MSB LSB terminology was born.
+
+In Soundfonts however the bank number only goes up until 127 anyways, so soundfont players usually use CC0 standalone, ignoring CC32, as seen [here](https://www.fluidsynth.org/api/settings_synth.html#settings_synth_midi-bank-select) for example in FluidSynth.
 
 ### What are MIDI CC's?
 
