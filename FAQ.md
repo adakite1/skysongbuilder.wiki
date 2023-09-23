@@ -83,7 +83,9 @@ You must have less than 16 channels in the MIDI, and only 16 voices can be activ
 
 You also need to set MIDI Bank Select/Program Change messages to tell SkySongBuilder which Soundfont presets you're using (see [What are MIDI Bank Select/Program Change messages?](#what-are-midi-bank-selectprogram-change-messages)).
 
-And finally if you'd like your track to loop, you also need to add a MIDI marker named "LoopStart" at the position where you would like the track to loop back to once its finished playing! (See [How do I loop?](#how-do-i-loop))
+And finally if you'd like your track to loop, you also need to add a MIDI marker named "LoopStart" at the position where you would like the track to loop back to once its finished playing! (Optional) (See [How do I loop?](#how-do-i-loop))
+
+SkySongBuilder might not work if any of the above is missing!
 
 ### So how do I make MIDI files?
 
