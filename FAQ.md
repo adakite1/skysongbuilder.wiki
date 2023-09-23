@@ -27,6 +27,8 @@ songs:
 ```
 Inside `uses`, specify the soundfonts used by that specific song using the soundfont name you set earlier.
 
+You can build as many songs as you'd like by adding more and more entries into this file! **In fact, it's recommended that you use one really big config file to build all of your songs**, because SkySongBuilder's optimizations work best when it can optimize across the entire soundtrack.
+
 ### How do I extract the `bgm.swd` file?
 
 The easiest way is to use [DSLazy](https://www.romhacking.net/utilities/793/). After downloading it:
