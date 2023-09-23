@@ -29,7 +29,12 @@ Inside `uses`, specify the soundfonts used by that specific song using the sound
 
 ### How do I extract the `bgm.swd` file?
 
-
+The easiest way is to use [DSLazy](https://www.romhacking.net/utilities/793/). After downloading it:
+1. Click on the three dots
+![image](https://github.com/adakite1/skysongbuilder/assets/88466388/a8c16742-c62b-4764-8a77-6752cbac63e7)
+2. Click on "nds unpack"
+3. The folder with all the unpacked files should pop up!
+4. From here, go to `data > SOUND > BGM`, and you'll find the `bgm.swd` file there. **This is also where all the individual songs are!**
 
 ### How do I use the configuration file?
 
