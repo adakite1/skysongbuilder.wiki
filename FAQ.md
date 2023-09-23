@@ -27,6 +27,17 @@ songs:
 ```
 Inside `uses`, specify the soundfonts used by that specific song using the soundfont name you set earlier.
 
+### How do I use the configuration file?
+
+Once you've finished making the configuration file, download the latest release [here](https://github.com/adakite1/skysongbuilder/releases), and run the exe in the **same folder** as the configuration file!
+
+### Where/what are the resulting files?
+
+They will all be in the folder you specified in `outputdir`, which by default is just a folder named "out" in the same folder as the exe.<br/>
+You should see the following files:
+- `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music is removed! So the entire built-in soundtrack should still work after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
+- `bgm####.swd/bgm####.smd pairs`: These are the files for the individual songs. The `i` you specify for a song in the config will replace the `####` part.
+
 ### The configuration file was not found
 The configuration file needs to be named `soundtrack.yml`. Also, make sure you are running SkySongBuilder from the same folder as the configuration file!
 
