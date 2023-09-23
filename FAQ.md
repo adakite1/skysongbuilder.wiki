@@ -81,6 +81,10 @@ You must have less than 16 channels in the MIDI, and only 16 voices can be activ
 **What's a voice?**
 - A single sample playing on the hardware is a voice. If you have 5 samples playing on the hardware at one time, then we say that there are "5 voices active". Keep in mind that a sample *could* still be playing when you thought it must have ended already, if, for example, you set a really high release! **This is important to keep in mind because the number of MIDI notes being pressed might not match the number of voices playing.**
 
+You also need to set MIDI Bank Select/Program Change messages to tell SkySongBuilder which Soundfont presets you're using (see [What are MIDI Bank Select/Program Change messages?](#what-are-midi-bank-selectprogram-change-messages)).
+
+And finally if you'd like your track to loop, you also need to add a MIDI marker named "LoopStart" at the position where you would like the track to loop back to once its finished playing! (See [How do I loop?](#how-do-i-loop))
+
 ### So how do I make MIDI files?
 
 
@@ -104,7 +108,7 @@ In Soundfonts however the bank number only goes up until 127 anyways, so soundfo
 
 ### What are MIDI CC's?
 
-You might want to change the volume, the panning, or some other parameters of a song's instruments while the song plays. Maybe you want to do a ping-pong style panning effect? Or you want the flute to slowly get quieter. If you've used a DAW before, you might have used "automation" to do this. MIDI CC's are MIDI's version of that. Here's a [list](https://anotherproducer.com/online-tools-for-musicians/midi-cc-list/) of the most common MIDI CC's (Bare in mind that not everything on the list is supported in SkySongBuilder).
+You might want to change the volume, the panning, or some other parameters of a song's instruments while the song plays. Maybe you want to do a Ba-Sing-Se style panning effect? Or you want the flute to slowly get quieter. If you've used a DAW before, you might have used "automation" to do this. MIDI CC's are MIDI's version of that. Here's a [list](https://anotherproducer.com/online-tools-for-musicians/midi-cc-list/) of the most common MIDI CC's (Bare in mind that not everything on the list is supported in SkySongBuilder).
 
 Most DAW's have a way to edit this, which you can find through a quick search on Google for "add midi cc [name of music software]"
 
