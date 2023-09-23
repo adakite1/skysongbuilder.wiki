@@ -38,6 +38,21 @@ The easiest way is to use [DSLazy](https://www.romhacking.net/utilities/793/). A
 3. The folder with all the unpacked files should pop up!
 4. From here, go to `data > SOUND > BGM`, and you'll find the `bgm.swd` file there. **This is also where all the individual songs are!**
 
+### I wanna know more about what each of these options do!
+
+\~I'm... \*sniffle\* so glad you said that\~ OK here we go:
+- `mainbank: bgm.swd` (*path to a file, must exist*)<br/>
+If you've opened the `data > SOUND > BGM` folder before, you might have seen what the music files in EoS look like: there's the `bgm.swd`, and then there's the `bgm0001.swd/bgm0001.smd`, `bgm0002.swd/bgm0002.smd`, ... and so on. The way it works is that all the actual sample *data* is placed inside `bgm.swd` which is the main bank. This is genius, because then you won't need to include the same sample twice for songs that use the same instruments! However this also means that in order for SkySongBuilder to not break the whole built-in soundtrack, it needs the original clean `bgm.swd` as a "base" of sorts to keep adding samples into!<br/>
+**When setting this, always make a copy of the original clean `bgm.swd` file and set this to point to the copy; this is to avoid the build-up of samples.**
+- `outputdir: ./out` (*path to any folder, existing or not*)<br/>
+This is pretty straightforward, it's where SkySongBuilder will output your final music files that you can use in-game!
+- `decoupled: false` (*boolean true/false*)<br/>
+Remember how all the samples are placed in the shared main bank file `bgm.swd`? Well, DSE supports not doing that too! In this mode, all the samples are placed into each track's own `bgm####.swd` files directly, which has the benefit of portability. Keep in mind that enabling this **will make your ROM size bigger since duplicate instruments cannot share samples between different songs.** You'll also still need to set `mainbank`, as it is crucial to a lot of the internal processes of SkySongBuilder.
+- The `dsp:` section then contains configuration options related to the sample processing.
+  - `resample_threshold: 22050` (*integer*)<br/>
+As you make more songs, you'll quickly learn 
+  - b
+
 ### How do I use the configuration file?
 
 Once you've finished making the configuration file, download the latest release [here](https://github.com/adakite1/skysongbuilder/releases), and run the exe in the **same folder** as the configuration file!
