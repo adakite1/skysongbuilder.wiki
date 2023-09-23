@@ -35,7 +35,7 @@ Once you've finished making the configuration file, download the latest release 
 
 They will all be in the folder you specified in `outputdir`, which by default is just a folder named "out" in the same folder as the exe.<br/>
 You should see the following files:
-- `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music is removed! So the entire built-in soundtrack should still work after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
+- `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music is removed! So the entire built-in soundtrack will still play after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
 - `bgm####.swd/bgm####.smd pairs`: These are the files for the individual songs. The `i` you specify for a song in the config will replace the `####` part.
 
 ### The configuration file was not found
@@ -66,6 +66,12 @@ Each preset in a soundfont has a bank/program number as an identifier:
 <img width="592" alt="Screenshot 2023-09-23 073632" src="https://github.com/adakite1/skysongbuilder/assets/88466388/124b7064-3879-4c2d-a1a0-e84c9e284f66">
 
 MIDI Bank Select/Program Change messages are how MIDI tells the soundfont player which preset each channel should be using. Most DAW's have a functionality for doing this, which you can find information on through a quick search on Google for "midi bank select program change messages [name of music software]"
+
+### I've found the MIDI bank select page, but what is "MSB" and "LSB"?
+
+**In short, you'll want to change the MSB and leave the LSB as 0.**
+
+A more technical explanation is that, in MIDI, there are two standard CC's used for bank select messages, CC000 and CC032 (
 
 ### What are MIDI CC's?
 
