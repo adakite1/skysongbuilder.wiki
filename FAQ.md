@@ -78,3 +78,9 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 ## Section 3 - Soundfonts
 
 ### 
+
+## Section 4 - SkyTemple
+
+### I've added the outputted files into my ROM, but `bgm_Play(####);` isn't working for me!
+
+You might be using a bgm index number greater than 202! In that case, you will need to apply Adex's `PlayMoreBgm` patch here: https://github.com/Adex-8x/jam-patches/blob/master/strung-up-by-sketches/PlayMoreBgm.skypatch
