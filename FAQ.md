@@ -83,7 +83,7 @@ This flag extends the 16-bit pointers used by the sample bank PRGI chunks to use
 **Effects:** Increases the number and size of presets allowed in each bank file.<br/>
 **Requirements:** The `MoreSamplesAndPresets` patch (requires `ExtraSpace`)
 
-
+- The `soundfonts:` section then contains a list of soundfonts you wanna use, and the `songs:` section then contains the actual songs! 
 
 ### How do I use the configuration file?
 
