@@ -50,8 +50,40 @@ This is pretty straightforward, it's where SkySongBuilder will output your final
 Remember how all the samples are placed in the shared main bank file `bgm.swd`? Well, DSE supports not doing that too! In this mode, all the samples are placed into each track's own `bgm####.swd` files directly, which has the benefit of portability. Keep in mind that enabling this **will make your ROM size bigger since duplicate instruments cannot share samples between different songs.** You'll also still need to set `mainbank`, as it is crucial to a lot of the internal processes of SkySongBuilder.
 - The `dsp:` section then contains configuration options related to the sample processing.
   - `resample_threshold: 22050` (*integer*)<br/>
-As you make more songs, you'll quickly learn 
-  - b
+As you make more songs, you'll start noticing the memory limit of the Nintendo DS, and how you can't put as many samples that you would like in memory for each track. For reference, most built-in tracks use only 2 or 3 samples per preset! This is then what you should also aim for, but there are also other things that can be done to conserve memory that are hard to do manually that SkySongBuilder will help with. One of those things is the sample rate of the samples.
+
+    **What is Sample Rate?**
+      - Digital audio is a series of measurements taken over time of air pressure represented as numbers. Sample Rate is how often to take these measurements. 44,100Hz sample rate means the audio file contains 44,100 samples in one second. You might also realize though that this means a higher sample rate means more space taken.
+
+    SkySongBuilder has a built-in feature to reduce sample rate; this is one of those ways you can conserve memory space easily, a good first-step to try when you hit memory problems. The `resample_threshold` specifies the threshold at which SkySongBuilder will determine if a sample needs resampling or not: if a sample has a sample rate above this threshold, it will lower the sample rate.
+  - `resample_at: 22050` (*integer*)<br/>
+Continuing on `resample_threshold`, `resample_at` sets the sample rate to resample to if a sample has a sample rate that's above the threshoold.
+
+  - `adpcm_encoder_lookahead: 3` (*integer from 0-8*)<br/>
+Another way that SkySongBuilder can help you cut down on memory usage is by converting 16-bit PCM samples to 4-bit ADPCM. This leads to a 4-fold decrease in file size. This option in particular is one provided by the encoder, and a higher value will allow it to look further ahead into future samples to encode audio files more accurately, since ADPCM doesn't encode sample values, but encodes the differences between adjacent ones (which is why it can save space so much). A practical way to understand this option is that the higher it is, the better, but also the higher it is, the slower. Keep this as the default when you're composing and testing, then change it to 6 when releasing, and go take a nice long well-deserved break.
+
+- `sample_rate_adjustment_curve: 1` (*integer from 1-3*)<br/>
+If you have a 44,100Hz audio file and play it back two times fast, the pitch goes up by an octave, since all frequencies are now twice as frequent! Since samples can be any sample rate but has to be played back at the NDS's internal sample rate of around 32,768Hz, if no pitch adjustments are made, the final song will sound very weird indeed. An interesting tidbit about DSE is that this sample-rate based pitch adjustment is not done in code, but done beforehand as tuning values, and placed in the audio files. SkySongBuilder provides a few different ways to calculate the sample-rate adjustment necessary, and here's a description of each one. Bare in mind that the default 1 is good, so only change it if you are feeling experimental.
+  - 1 - The ideal sample correction curve for a fixed 32728.5Hz hardware output rate
+  - 2 - A discrete lookup table based on the original EoS main bank (all samples must have or be converted to a sample rate matching one of the entries in this [lookup table](https://github.com/adakite1/dse/blob/0c814ae87ca82ff587c7a4db86c01c74f51ed2e2/src/swdl.rs#L1173)!)
+  - 3 - A fitted curve based on the original EoS main bank
+
+- `pitch_adjust: 0` (*signed integer*)<br/>
+A global pitch adjustment value in cents.
+
+- `flags: # WAVI_POINTER_EXTENSION | PRGI_POINTER_EXTENSION` (*bitflags*)<br/>
+**These are advanced options, use with care. Leave it as it is for normal usage.** These flags can be set using standard bitflag syntax.
+**Available flags:**
+  - **`WAVI_POINTER_EXTENSION`**
+This flag extends the 16-bit pointers used by the sample bank WAVI chunks to use 32-bit pointers instead. Only generated files are modified, input swd files can have either, and SkySongBuilder will read them accordingly.<br/>
+**Effects:** Increases the number of samples allowed in each bank file to around 65,535 samples (theoretical, untested). (applicable to the massive main bank)<br/>
+**Requirements:** The `MoreSamplesAndPresets` patch (requires `ExtraSpace`)
+  - **`PRGI_POINTER_EXTENSION`**
+This flag extends the 16-bit pointers used by the sample bank PRGI chunks to use 32-bit pointers instead. Only generated files are modified, input swd files can have either, and SkySongBuilder will read them accordingly.<br/>
+**Effects:** Increases the number and size of presets allowed in each bank file.<br/>
+**Requirements:** The `MoreSamplesAndPresets` patch (requires `ExtraSpace`)
+
+
 
 ### How do I use the configuration file?
 
