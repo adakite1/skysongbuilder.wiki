@@ -92,7 +92,7 @@ Once you've finished making the configuration file, download the latest release 
 ### Where/what are the resulting files?
 
 They will all be in the folder you specified in `outputdir`, which by default is just a folder named "out" in the same folder as the exe.<br/>
-You should see the following files:
+SkySongBuilder creates the following files:
 - `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music are removed! So the entire built-in soundtrack will still play after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
 - `bgm####.swd/bgm####.smd pairs`: These are the files for the individual songs. The `i` you specify for a song in the config will replace the `####` part.
 
@@ -166,7 +166,7 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 
 ### I've added the music files into my ROM, but it's showing me a black screen!
 
-
+A black screen is an indication that the memory limit has been reached! Try setting one of the automatic memory-saving options (here)[], or if you have to degrade the audio quality too much to make it work with that, try manually using less samples by removing some notes.
 
 ### I've added the music files into my ROM, but `bgm_Play(####);` isn't working for me!
 
