@@ -166,7 +166,7 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 
 ### I've added the music files into my ROM, but it's showing me a black screen!
 
-A black screen is an indication that the memory limit has been reached! Try setting one of the automatic memory-saving options (here)[], or if you have to degrade the audio quality too much to make it work with that, try manually using less samples by removing some notes.
+A black screen is an indication that the memory limit has been reached! Try setting (the `resample_threshold` and the `resample_at` parameters)[#i-wanna-know-more-about-what-each-of-these-options-do], or if you have to degrade the audio quality too much to make it work with that, try manually using less samples by removing some notes.
 
 ### I've added the music files into my ROM, but `bgm_Play(####);` isn't working for me!
 
