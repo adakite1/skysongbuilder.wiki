@@ -19,11 +19,11 @@ songs:
   A name for the song:
     i: 1
     mid: The path to the midi file for the song
-    uses: [A name for the soundfont]
+    uses: [The name you gave to the soundfont]
   A second song:
     i: 2
     mid: 2_B_SYS_MENU.mid
-    uses: [A name for the soundfont, Multiple soundfonts can be added]
+    uses: [The name you gave to the soundfont, Multiple soundfonts can be added]
 ```
 Inside `uses`, specify the soundfonts used by that specific song using the soundfont name you set earlier.
 
