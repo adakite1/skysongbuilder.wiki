@@ -156,7 +156,7 @@ Currently, only the following CC's are handled:
 
 ### How do I loop?
 
-Set a MIDI marker with the name "LoopStart" where you want the song to loop back to once it finishes playing. Note that **there's no loop end in DSE,** so MIDI files will just loop if and when they end.
+Set a MIDI marker with the name "LoopStart" where you want the song to loop back to once it finishes playing. Note that **there's no loop end in DSE,** so MIDI files will just loop when the files end.
 
 ## Section 3 - Soundfonts
 
