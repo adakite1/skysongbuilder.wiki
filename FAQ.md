@@ -48,6 +48,10 @@ If you've opened the `data > SOUND > BGM` folder before, you might have seen wha
 This is pretty straightforward, it's where SkySongBuilder will output your final music files that you can use in-game!
 - `decoupled: false` (*boolean true/false*)<br/>
 Remember how all the samples are placed in the shared main bank file `bgm.swd`? Well, DSE supports not doing that too! In this mode, all the samples are placed into each track's own `bgm####.swd` files directly, which has the benefit of portability. Keep in mind that enabling this **will make your ROM size bigger since duplicate instruments cannot share samples between different songs.** You'll also still need to set `mainbank`, as it is crucial to a lot of the internal processes of SkySongBuilder.
+
+  **A Brief Note on an Edge Case**
+
+    - There are slightly harder memory restrictions that apply when `decoupled` is enabled and the samples are stored in each track's SWD files. The way to think about the difference is that while for the main bank, the samples just need to fit into the RAM, for decoupled SWD files, the entire SWD file needs to fit in the RAM. The technical explanation is that while main bank files are read partially to save space, track SWD files are read in their entirety by the function call at 020199d8(us) inside `PlayBGM`, and for larger files, this crashes the system.
 - The `dsp:` section then contains configuration options related to the sample processing.
   - `resample_threshold: 22050` (*integer*)<br/>
 As you make more songs, you'll start noticing the memory limit of the Nintendo DS, and how you can't put as many samples that you would like in memory for each track. For reference, most built-in tracks use only 2 or 3 samples per preset! This is then what you should also aim for, but there are also other things that can be done to conserve memory that are hard to do manually that SkySongBuilder will help with. One of those things is the sample rate of the samples.
