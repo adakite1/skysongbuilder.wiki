@@ -81,11 +81,11 @@ A global pitch adjustment value in cents.
   - **`WAVI_POINTER_EXTENSION`**
 This flag extends the 16-bit pointers used by the sample bank WAVI chunks to use 32-bit pointers instead. Only generated files are modified, input swd files can have either, and SkySongBuilder will read them accordingly.<br/>
 **Effects:** Increases the number of samples allowed in each bank file to around 65,535 samples (theoretical, untested). (applicable to the massive main bank)<br/>
-**Requirements:** The `MoreSamplesAndPresets` patch (requires `ExtraSpace`)
+**Requirements:** The [MoreSamplesAndPresets](https://github.com/adakite1/Asm-patches/tree/master/MoreSamplesAndPresets) patch (requires ExtraSpace)
   - **`PRGI_POINTER_EXTENSION`**
 This flag extends the 16-bit pointers used by the sample bank PRGI chunks to use 32-bit pointers instead. Only generated files are modified, input swd files can have either, and SkySongBuilder will read them accordingly.<br/>
 **Effects:** Increases the number and size of presets allowed in each bank file.<br/>
-**Requirements:** The `MoreSamplesAndPresets` patch (requires `ExtraSpace`)
+**Requirements:** The [MoreSamplesAndPresets](https://github.com/adakite1/Asm-patches/tree/master/MoreSamplesAndPresets) patch (requires ExtraSpace)
 
 - The `soundfonts:` section then contains a list of soundfonts you wanna use, and the `songs:` section then contains the actual songs! 
 
