@@ -5,9 +5,11 @@ Welcome to the skysongbuilder wiki!
 ## Section 1 - The Configuration File
 
 ### How do I edit the configuration file?
-For details about what each entry in the configuration file does, take a look at the [example](https://github.com/adakite1/skysongbuilder/blob/master/soundtrack.yml) here, and specifically at the comments on each line. But in general, here's how to get started:
-1. Extract the `bgm.swd` file from your EoS ROM. Put it somewhere and set `mainbank` to point to it. **Importantly, always make a copy of the original clean `bgm.swd` file and set this to point to the copy; this is to avoid the build-up of samples.** See [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) if you're not sure how to do this.
-2. Add your soundfonts into `soundfonts` like so:
+The first step to using SkySongBuilder is to create the configuration file. Now there are many options provided by SkySongBuilder for maximum customizability, but you will generally be using only a few of these.
+
+**Here's a quick-start guide**:
+1. Extract the `bgm.swd` file from your EoS ROM. Put it somewhere and set set `mainbank` to point to it. **Importantly, always make a copy of the original clean `bgm.swd` file and set this option to point to the copy; this is to avoid the build-up of samples.** See [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) if you're not sure how to do this.
+2. Add your soundfonts into `soundfonts` like so (*only if you are using the in-engine song building feature*):
 ```yaml
 soundfonts:
   A name for the soundfont: the/path/to/the/soundfont
@@ -16,16 +18,28 @@ soundfonts:
 3. Add your songs into `songs` like so:
 ```yaml
 songs:
+  # In-engine examples:
   A name for the song:
     i: 1
     mid: The path to the midi file for the song
-    uses: [The name you gave to the soundfont]
+    uses: [The name you gave to the soundfont]    # Inside `uses`, specify the soundfonts used by that specific song using the soundfont name you set earlier.
   A second song:
     i: 2
     mid: 2_B_SYS_MENU.mid
     uses: [The name you gave to the soundfont, Multiple soundfonts can be added]
+  # Streamed:
+  A name for the streamed song:
+    i: 3
+    raw: The path to the audio file (most common audio formats are supported, but if there's ever a format that SkySongBuilder can't read, re-export the audio file as a WAVE file through Audacity first)
+    loop_point: 100000    # Loop start position in samples. If you omit this option, the song is not looped.
+    formats: [Wav4BitAdpcmNDSPlanarStereoLooped]    # This is what you would want for stereo music. See the options dictionary below or the example configuration for other options.
+    dsp:
+      adpcm_block_size: 16377    # Default is good
+      resample_at: 32728    # Streamed songs must be resampled to a sample rate lower than 32728Hz since that's the highest supported by the Nintendo DS's sound chip.
+    flags: SND_STREAM    # Default is good, required for playback using the patch
 ```
-Inside `uses`, specify the soundfonts used by that specific song using the soundfont name you set earlier.
+
+For more details about what each entry in the configuration file does, take a look at [the dictionary down below](#i-wanna-know-more-about-what-each-of-these-options-do), or alternatively, the [example configuration file here](https://github.com/adakite1/skysongbuilder/blob/master/soundtrack.yml) and specifically at the comments on each line.
 
 You can build as many songs as you'd like by adding more and more entries into this file! **In fact, it's recommended that you use one really big config file to build all of your songs**, because SkySongBuilder's optimizations work best when it can optimize across the entire soundtrack.
 
