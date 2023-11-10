@@ -126,7 +126,7 @@ SkySongBuilder creates the following files:
 The configuration file needs to be named `soundtrack.yml`. Also, make sure you are running SkySongBuilder from the same folder as the configuration file!
 
 ### A file was not found
-**Here are some things to keep in mind for writing paths:**<br/>
+**Here are some things to keep in mind for writing paths which might be why the path isn't being read as you intended it to:**<br/>
 - If there's just a filename or if it starts with a `./` (e.g. `bgm.swd` or `./bgm.swd`), it means it's a file in the current folder (the same folder as the config file).<br/>
 - You can also point to any file on your computer with a full path, such as `C:/Users/user/Downloads/file.sf2` or `C:\Users\user\Downloads\file.sf2` or `/home/user/file.sf2`
 
