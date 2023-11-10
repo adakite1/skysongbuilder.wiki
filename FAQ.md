@@ -197,3 +197,14 @@ A black screen is an indication that the memory limit has been reached! Try sett
 ### I've added the music files into my ROM, but `bgm_Play(####);` isn't working for me!
 
 You might be using a bgm number greater than 201! In that case, you will need to apply Adex's `PlayMoreBgm` patch here: https://github.com/Adex-8x/jam-patches/blob/master/strung-up-by-sketches/PlayMoreBgm.skypatch
+
+## Bug reporting:
+
+This is a very large piece of software with many moving parts, and so bugs can sometimes slip by despite my best efforts. If you find any bugs, reporting it here with details necessary for me to reproduce them helps immensely in helping me eliminate them!
+
+**General (including streamed music)**
+  1. Head to https://github.com/adakite1/skysongbuilder/issues and create a new issue as usual.
+
+**In-engine music sound differences**
+  1. Confirm that with a specific combination of sf2, midi, and soundtrack.yml files, the note pitch, note length, timbre, automation, or other musical element sound correct in an sf2 player (standards are VirtualMIDISynth, FluidSynth, and BassMIDI without any DAW intervention) but sound incorrect in SkySongBuilder.
+  2. Head to https://github.com/adakite1/skysongbuilder/issues and create a new issue with a description of the mismatch, with a recording of the correct and incorrect playback.
