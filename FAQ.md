@@ -198,7 +198,7 @@ A black screen is an indication that the memory limit has been reached! Try sett
 
 You might be using a bgm number greater than 201! In that case, you will need to apply Adex's `PlayMoreBgm` patch here: https://github.com/Adex-8x/jam-patches/blob/master/strung-up-by-sketches/PlayMoreBgm.skypatch
 
-## Bug reporting:
+## Bug reporting
 
 This is a very large piece of software with many moving parts, and so bugs can sometimes slip by despite my best efforts. If you find any bugs, reporting it here with details necessary for me to reproduce them helps immensely in helping me eliminate them!
 
