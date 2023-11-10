@@ -118,6 +118,9 @@ They will all be in the folder you specified in `outputdir`, which by default is
 SkySongBuilder creates the following files:
 - `bgm.swd`: The **new** main bank for the entire game. **None of the samples used for the base game music are removed! So the entire built-in soundtrack will still play after you replace the old main bank in your ROM.** *(Note: will not be output if you set `decoupled` to true)*
 - `bgm####.swd/bgm####.smd pairs`: These are the files for the individual songs. The `i` you specify for a song in the config will replace the `####` part.
+- `bgm####_left.wav/bgm####_right.wav pairs`: These are the encoded audio files for the individual streamed songs. Like before the `i` you specify for a song in the config will replace the `####` part. While these wave files are encoded in `IMA-ADPCM` format, which isn't supported by the built-in media player inside of Windows, you can actually listen to these files in supported players like VLC or mpv.
+
+**Note that swd and smd files are also generated for any streamed songs! This allows the assembly patch to preserve the built-in music engine, allowing the engine to keep doing its thing while the streamed song plays on the side.**
 
 ### The configuration file was not found
 The configuration file needs to be named `soundtrack.yml`. Also, make sure you are running SkySongBuilder from the same folder as the configuration file!
