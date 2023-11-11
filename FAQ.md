@@ -212,6 +212,8 @@ There's a few things you need to do on the ROM's side to make these files work s
 1. Unpack the ROM using dslazy. (see [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) It's the same steps except you can stop once it's past the extraction part)
 2. In the unpacked directory, you should see the `arm7.bin` and `arm9.bin` files.
   - If the patch you are applying requires patching an overlay, copy the required overlay files from the `overlay` directory into the same place where the `arm7.bin` and `arm9.bin` files are. (**If the patch you are applying uses `ExtraSpace`, then Overlay 36 must be patched!**)
+3. Copy all the files of the asm patch into this folder. Importantly, the main patch should be in the same directory as the arm9 and arm7 binaries that are to be patched.
+4. [Only if this file exists. If not, the patch creator might have a different mechanism for region selection, or the patch might be single region only] Open the `regionSelect.asm` file, which should now also be in the same folder as the binaries, in a text editor. At the top you will find a line that says `_REGION equ "US"`. Change "US" here to your ROM's region. Supported regions are "US", "EU", and "JP".
 3. Download the latest version of armips from https://buildbot.orphis.net/armips/.
 4. Extract, then move the `armips.exe` file into the directory where the `arm7.bin` and `arm9.bin` files are.
 5. Open a PowerShell or Terminal window inside of that same directory. If you don't know how to do this, see [How do I open PowerShell or the Terminal inside of a directory? How do I run an executable in that directory?](#how-do-i-open-powershell-or-the-terminal-inside-of-a-directory-how-do-i-run-an-executable-in-that-directory).
