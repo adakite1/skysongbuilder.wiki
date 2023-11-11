@@ -194,16 +194,16 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 
 There's a few things you need to do on the ROM's side to make these files work since streamed music functionality isn't built into the game. Here's a step-by-step guide:
 
-1. Apply the `ExtraSpace` patch
+1. Apply the `ExtraSpace` patch<br/>
    You can do this through SkyTemple as usual through the ASM patches section.
 
-2. Apply the `FifoHooks` patch
+2. Apply the `FifoHooks` patch<br/>
    The new music streaming patch utilizes the arm7 sub-processor for decoding so that the game can continue to run smoothly while the sub-processor chugs away at decoding in real-time. This patch helps the game's main arm9 processor in communicating with the arm7.<br/>
    The patch can be found here: https://github.com/adakite1/Asm-patches<br/>
    **Important: Do not use the skypatch!** Skypatches do not support arm7 patching at the moment, so the skypatch is there for when SkyTemple gains support for arm7 patching only.<br/>
    Since the skypatch cannot be used atm, this patch must be applied in the traditional way through [`armips`](https://github.com/Kingcom/armips). If you don't know how to do this, see [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips).
 
-3. Apply the music streaming patch
+3. Apply the music streaming patch<br/>
    You can find this patch under #tools inside of the SkyTemple discord server, in the same post as SkySongBuilder.<br/>
    **Note: The patch requires ExtraSpace and patches Overlay 36! Make sure to follow the additional instructions for overlay patching. See [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips) for how to do the patch.**
 
