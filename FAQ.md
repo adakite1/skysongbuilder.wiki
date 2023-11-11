@@ -214,10 +214,10 @@ There's a few things you need to do on the ROM's side to make these files work s
 6. Type `./armips.exe <name of the patch file>` on Windows or `./armips <name of the patch file>` on macOS or Linux.
 7. If it doesn't show any errors, you're done!
 
-### How do I open PowerShell or the Terminal inside of a directory?
+### How do I open PowerShell or the Terminal inside of a directory? How do I run an executable in that directory?
 
-- **Windows 10/11:** See [this tutorial](https://www.youtube.com/watch?v=bgSSJQolR0E). Once you have the command prompt or PowerShell open inside the folder where you have the exe, type `./skysongbuilder.exe` and hit enter.
-- **macOS:** Open the `Terminal` app, and then type `cd ` (with a space at the end) (do not hit enter!). Drag the folder containing the configuration file and the executable into the Terminal window, this will automatically fill in the path to that folder into the terminal window. Now hit enter to change directories into the directory. Then type `./skysongbuilder` and hit enter.
+- **Windows 10/11:** See [this tutorial](https://www.youtube.com/watch?v=bgSSJQolR0E). Once you have the command prompt or PowerShell open inside the folder where you have an executable, type `./name_of_executable_file.exe` and hit enter.
+- **macOS:** Open the `Terminal` app, and then type `cd ` (with a space at the end) (do not hit enter!). Drag the folder you want the Terminal to be in into the Terminal window, this will automatically fill in the path to that folder into the terminal window. Now hit enter to change directories into the directory. Then type `./name_of_executable_file` and hit enter.
 - **Linux:** You know the drill.
 
 ## Section 5 - In-game & In SkyTemple
