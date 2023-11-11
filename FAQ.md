@@ -143,7 +143,7 @@ You also need to set MIDI Bank Select/Program Change messages to tell SkySongBui
 
 And finally if you'd like your track to loop, you also need to add a MIDI marker named "LoopStart" at the position where you would like the track to loop back to once its finished playing! (Optional) (See [How do I loop?](#how-do-i-loop))
 
-SkySongBuilder might not work if any of the above is missing!
+SkySongBuilder might not work for in-engine tracks if any of the above is missing!
 
 ### So how do I make MIDI files?
 
