@@ -220,8 +220,9 @@ There's a few things you need to do on the ROM's side to make these files work s
 8. Type `./armips.exe <name of the patch file>` on Windows or `./armips <name of the patch file>` on macOS or Linux.
 9. If it doesn't show any errors, continue.
 10. Now, if this patch involved patching any overlay files, move the overlay files back into the `overlay` folder, overwriting the originals.
-11. Inside of the PowerShell or Terminal window, type `.\ndstool -c <name for patched rom file>.nds -9 arm9.bin -7 arm7.bin -y9 y9.bin -y7 y7.bin -d data -y overlay -t banner.bin -h header.bin` and hit enter, changing the angle bracket values to your own.
-12. Now, a brand new ROM should be present in the directory with the name you've specified. The patching is complete.
+11. The patching is done but we need to build a new `nds` rom with those patched files inside. Go back to where you had the `dslazy` executable, in the same folder you should also see `ndstool.exe`. Copy that into the folder with all the patching happening.
+12. Back inside of the PowerShell or Terminal window, type `.\ndstool -c <name for patched rom file>.nds -9 arm9.bin -7 arm7.bin -y9 y9.bin -y7 y7.bin -d data -y overlay -t banner.bin -h header.bin` and hit enter, changing the angle bracket values to your own.
+13. Now, a brand new ROM should be present in the directory with the name you've specified. The patching is complete.
 
 ### How do I open PowerShell or the Terminal inside of a directory? How do I run an executable in that directory?
 
