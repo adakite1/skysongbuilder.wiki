@@ -188,7 +188,39 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 
 ### 
 
-## Section 4 - In-game & In SkyTemple
+## Section 4 - Streamed
+
+### I've generated the music files, how do I use them?
+
+There's a few things you need to do on the ROM's side to make these files work since streamed music functionality isn't built into the game. Here's a step-by-step guide:
+
+1. Apply the `ExtraSpace` patch
+   You can do this through SkyTemple as usual through the ASM patches section.
+
+2. Apply the `FifoHooks` patch
+   The new music streaming patch utilizes the arm7 sub-processor for decoding so that the game can continue to run smoothly while the sub-processor chugs away at decoding in real-time. This patch helps the game's main arm9 processor in communicating with the arm7.<br/>
+   The patch can be found here: https://github.com/adakite1/Asm-patches<br/>
+   **Important: Do not use the skypatch!** Skypatches do not support arm7 patching at the moment, so the skypatch is there for when SkyTemple gains support for arm7 patching only.<br/>
+   Since the skypatch cannot be used atm, this patch must be applied in the traditional way, through [`armips`](https://github.com/Kingcom/armips):<br/>
+
+### How do I apply a patch manually using `armips`?
+
+1. Unpack the ROM using dslazy. (see [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) It's the same steps except you can stop once it's past the extraction part)
+2. In the unpacked directory, you should see the `arm7.bin` and `arm9.bin` files.
+  - If the patch you are applying requires patching an overlay, copy the required overlay files from the `overlay` directory into the same place where the `arm7.bin` and `arm9.bin` files are. (**If the patch you are applying uses `ExtraSpace`, then Overlay 36 must be patched!**)
+3. Download the latest version of armips from https://buildbot.orphis.net/armips/.
+4. Extract, then move the `armips.exe` file into the directory where the `arm7.bin` and `arm9.bin` files are.
+5. Open a PowerShell or Terminal window inside of that same directory.
+6. Type `./armips.exe <name of the patch file>` on Windows or `./armips <name of the patch file>` on macOS or Linux.
+7. If it doesn't show any errors, you're done!
+
+### How do I open PowerShell or the Terminal inside of a directory?
+
+- **Windows 10/11:** See [this tutorial](https://www.youtube.com/watch?v=bgSSJQolR0E). Once you have the command prompt or PowerShell open inside the folder where you have the exe, type `./skysongbuilder.exe` and hit enter.
+- **macOS:** Open the `Terminal` app, and then type `cd ` (with a space at the end) (do not hit enter!). Drag the folder containing the configuration file and the executable into the Terminal window, this will automatically fill in the path to that folder into the terminal window. Now hit enter to change directories into the directory. Then type `./skysongbuilder` and hit enter.
+- **Linux:** You know the drill.
+
+## Section 5 - In-game & In SkyTemple
 
 ### I've added the music files into my ROM, but it's showing me a black screen!
 
