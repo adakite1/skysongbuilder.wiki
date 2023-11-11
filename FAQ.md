@@ -210,7 +210,7 @@ There's a few things you need to do on the ROM's side to make these files work s
   - If the patch you are applying requires patching an overlay, copy the required overlay files from the `overlay` directory into the same place where the `arm7.bin` and `arm9.bin` files are. (**If the patch you are applying uses `ExtraSpace`, then Overlay 36 must be patched!**)
 3. Download the latest version of armips from https://buildbot.orphis.net/armips/.
 4. Extract, then move the `armips.exe` file into the directory where the `arm7.bin` and `arm9.bin` files are.
-5. Open a PowerShell or Terminal window inside of that same directory. If you don't know how to do this, see [How do I open PowerShell or the Terminal inside of a directory?](#how-do-i-open-powershell-or-the-terminal-inside-of-a-directory).
+5. Open a PowerShell or Terminal window inside of that same directory. If you don't know how to do this, see [How do I open PowerShell or the Terminal inside of a directory? How do I run an executable in that directory?](#how-do-i-open-powershell-or-the-terminal-inside-of-a-directory-how-do-i-run-an-executable-in-that-directory).
 6. Type `./armips.exe <name of the patch file>` on Windows or `./armips <name of the patch file>` on macOS or Linux.
 7. If it doesn't show any errors, you're done!
 
