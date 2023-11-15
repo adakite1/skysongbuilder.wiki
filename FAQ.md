@@ -52,6 +52,10 @@ The easiest way is to use [DSLazy](https://www.romhacking.net/utilities/793/). A
 3. The folder with all the unpacked files should pop up!
 4. From here, go to `data > SOUND > BGM`, and you'll find the `bgm.swd` file there. **This is also where all the individual songs are!**
 
+### How do multiple soundfonts work? Can I specify which preset from which soundfont I want to use in the MIDI?
+
+MIDI doesn't include the built-in ability to specify which soundfont to use for a specified bank/program set, so you can't pick presets from soundfonts arbitrarily. The feature is more in line with how most soundfont players do it, basically, whenever there's a bank/program that is needed by a track, SkySongBuilder will look through the list of soundfonts one by one, and the first soundfont containing the preset will be used.
+
 ### I wanna know more about what each of these options do!
 
 OK here we go:
