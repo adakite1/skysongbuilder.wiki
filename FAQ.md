@@ -208,7 +208,7 @@ There's a few things you need to do on the ROM's side to make these files work s
    Since the skypatch cannot be used atm, this patch must be applied in the traditional way through [`armips`](https://github.com/Kingcom/armips). If you don't know how to do this, see [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips).
 
 3. Apply the music streaming patch<br/>
-   You can find this patch under #tools inside of the SkyTemple discord server, in the same post as SkySongBuilder.<br/>
+   You can find this patch under #community-patches inside of the SkyTemple discord server, in the same post as SkySongBuilder.<br/>
    **Note: The patch requires ExtraSpace and patches Overlay 36! Make sure to follow the additional instructions for overlay patching. See [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips) for how to do the patch.**
 
 ### How do I apply a patch manually using `armips`?
