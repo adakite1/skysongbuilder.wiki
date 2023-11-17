@@ -217,6 +217,7 @@ There's a few things you need to do on the ROM's side to make these files work s
 1. Unpack the ROM using dslazy. (see [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) It's the same steps except you can stop once it's past the extraction part)
 2. In the unpacked directory, you should see the `arm7.bin` and `arm9.bin` files.
   - If the patch you are applying requires patching an overlay, copy the required overlay files from the `overlay` directory into the same place where the `arm7.bin` and `arm9.bin` files are. (**If the patch you are applying uses `ExtraSpace`, then Overlay 36 must be patched!**)
+  - While most patches that use Overlay 36 write into their assigned areas, some patches write in the common area. When applying these patches, make sure that the patch does not overwrite other ASM already patched into the same locations!
 3. Copy all the files of the asm patch into this folder. Importantly, the main patch should be in the same directory as the arm9 and arm7 binaries that are to be patched.
 4. [Only if this file exists. If not, the patch creator might have a different mechanism for region selection, or the patch might be single region only] Open the `regionSelect.asm` file, which should now also be in the same folder as the binaries, in a text editor. At the top you will find a line that says `_REGION equ "US"`. Change "US" here to your ROM's region. Supported regions are "US", "EU", and "JP".
 5. Download the latest version of armips from https://buildbot.orphis.net/armips/.
