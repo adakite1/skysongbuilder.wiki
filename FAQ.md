@@ -213,6 +213,7 @@ There's a few things you need to do on the ROM's side to make these files work s
 
 ### How do I apply a patch manually using `armips`?
 
+***Always back-up your ROM when you're patching! That way there's always a clean starting point if anything goes wrong!!*
 1. Unpack the ROM using dslazy. (see [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) It's the same steps except you can stop once it's past the extraction part)
 2. In the unpacked directory, you should see the `arm7.bin` and `arm9.bin` files.
   - If the patch you are applying requires patching an overlay, copy the required overlay files from the `overlay` directory into the same place where the `arm7.bin` and `arm9.bin` files are. (**If the patch you are applying uses `ExtraSpace`, then Overlay 36 must be patched!**)
