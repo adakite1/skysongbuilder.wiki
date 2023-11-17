@@ -213,8 +213,9 @@ There's a few things you need to do on the ROM's side to make these files work s
 
 ### How do I apply a patch manually using `armips`?
 
-***Always back-up your ROM when you're patching! That way there's always a clean starting point if anything goes wrong!!*
-1. Unpack the ROM using dslazy. (see [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) It's the same steps except you can stop once it's past the extraction part)
+***Always back-up your ROM when you're patching! That way there's always a clean point of recovery if anything goes wrong!!*
+1. Unpack the ROM using dslazy. (see [How do I extract the bgm.swd file?](#how-do-i-extract-the-bgmswd-file) It's the same steps except you can stop once it's past the extraction part)<br/>
+   [Alternatively] On macOS and Linux where dslazy isn't available, follow [these instructions](https://github.com/UsernameFodder/pmdsky-debug/blob/master/docs/ghidra-setup.md#ndstool-macos-linux-any-other-nix-environment).
 2. In the unpacked directory, you should see the `arm7.bin` and `arm9.bin` files.
   - If the patch you are applying requires patching an overlay, copy the required overlay files from the `overlay` directory into the same place where the `arm7.bin` and `arm9.bin` files are. (**If the patch you are applying uses `ExtraSpace`, then Overlay 36 must be patched!**)
   - While most patches that use Overlay 36 write into their assigned areas, some patches write into the common area which starts at `0x23D7FF0` (on all editions). When applying these patches, make sure that the patch does not overwrite other ASM already patched into the same locations!
