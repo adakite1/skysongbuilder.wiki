@@ -194,6 +194,8 @@ Set a MIDI marker with the name "LoopStart" where you want the song to loop back
 
 ## Section 4 - Streamed
 
+Before moving on to the ROM patching process, first you will need to turn your music files into a format supported by the music streaming patch. To do this, see [Section 1 - The Configuration File](#section-1---the-configuration-file). The process is very similar to how in-engine music is configured and built.
+
 ### I've generated the music files, how do I use them?
 
 There's a few things you need to do on the ROM's side to make these files work since streamed music functionality isn't built into the game. Here's a step-by-step guide:
