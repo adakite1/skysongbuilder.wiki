@@ -206,9 +206,7 @@ There's a few things you need to do on the ROM's side to make these files work s
 2. Apply the `FifoHooks` patch<br/>
    The new music streaming patch utilizes the arm7 sub-processor for decoding so that the game can continue to run smoothly while the sub-processor chugs away at decoding in real-time. This patch helps the game's main arm9 processor in communicating with the arm7.<br/>
    The patch can be found here: https://github.com/adakite1/Asm-patches<br/>
-   ~~**Important: Do not use the skypatch!** Skypatches do not support arm7 patching at the moment, so the skypatch is there for when SkyTemple gains support for arm7 patching only.<br/>
-   Since the skypatch cannot be used atm, this patch must be applied in the traditional way through [`armips`](https://github.com/Kingcom/armips). If you don't know how to do this, see [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips).~~
-   **Update: SkyTemple Versions 1.6+ adds support for arm7 binary patching, the skypatch can now be used directly on all 3 game editions. The next patch after this still requires manual patching as per [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips) through [`armips`](https://github.com/Kingcom/armips).**
+   **SkyTemple Versions 1.6+ adds support for arm7 binary patching, the skypatch can now be used directly on all 3 game editions. The next patch after this still requires manual patching as per [How do I apply a patch manually using armips?](#how-do-i-apply-a-patch-manually-using-armips) through [`armips`](https://github.com/Kingcom/armips).**
 
 3. Apply the music streaming patch<br/>
    You can find this patch under #community-patches inside of the SkyTemple discord server.<br/>
