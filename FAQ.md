@@ -184,6 +184,8 @@ Currently, only the following CC's are handled:
 - CC10 Pan Position MSB
 - CC11 Expression MSB
 
+In addition, pitch bend is supported as well.
+
 ### How do I loop?
 
 Set a MIDI marker with the name "LoopStart" where you want the song to loop back to once it finishes playing. Note that **there's no loop end in DSE,** so MIDI files will just loop when the files end.
