@@ -188,7 +188,7 @@ In addition, pitch bend is supported as well.
 
 ### How do I loop?
 
-Set a MIDI marker with the name "LoopStart" where you want the song to loop back to once it finishes playing. Note that **there's no loop end in DSE,** so MIDI files will just loop when the files end.
+Set a MIDI marker with the name "LoopStart" where you want the song to loop back to once it finishes playing. Note that there's no loop end in DSE, so MIDI files will just loop when the files end. However sometimes MIDI software add blank space at the end of files, leading to unclean looping, so the **"LoopEnd" marker can be used to end the MIDI file early.**
 
 ## Section 3 - Soundfonts
 
